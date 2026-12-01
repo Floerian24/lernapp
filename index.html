@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lern-App · 3. Semester</title>
+<meta name="theme-color" content="#1f1d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lern-App">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="homeBtn" title="Zur Fachauswahl">
+    <span class="brand-mark">3</span>
+    <span class="brand-text">Lern-App <small>3. Semester</small></span>
+  </button>
+  <nav class="crumbs" id="crumbs"></nav>
+  <div class="topbar-actions">
+    <button class="ghost sync-btn" id="syncBtn" title="Lernstand mit anderem Gerät abgleichen">⇄ <span>Gerät abgleichen</span></button>
+    <button class="ghost" id="themeBtn" title="Hell/Dunkel umschalten">◐</button>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="foot">Fortschritt wird lokal im Browser gespeichert · Tastatur: <kbd>Leertaste</kbd> umdrehen, <kbd>1</kbd>–<kbd>4</kbd> bewerten, <kbd>Esc</kbd> zurück</footer>
+
+<script src="data/bwl.js"></script>
+<script src="data/kunststoff.js"></script>
+<script src="data/bauele.js"></script>
+<script src="data/steuerung.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // neue App-Version aktiv → einmal neu laden (nicht beim allerersten Besuch und nicht während einer Probeklausur)
+      if (!hadController || reloaded || document.querySelector(".timer")) return;
+      reloaded = true; location.reload();
+    });
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
+  }
+</script>
+</body>
+</html>
